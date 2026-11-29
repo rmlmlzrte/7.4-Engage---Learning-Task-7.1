@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Learning Task 7.1 - HTML5 Canvas Art</title>
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; background: #fff; }
+  .gallery { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+  canvas { background: #fdf6e3; }
+</style>
+</head>
+<body>
+<h1>Learning Task 7.1 – HTML5 Canvas Art</h1>
+<div class="gallery">
+  <canvas id="c1" width="200" height="200"></canvas>
+  <canvas id="c2" width="200" height="200"></canvas>
+  <canvas id="c3" width="200" height="200"></canvas>
+  <canvas id="c4" width="200" height="200"></canvas>
+  <canvas id="c5" width="200" height="200"></canvas>
+  <canvas id="c6" width="200" height="200"></canvas>
+  <canvas id="c7" width="200" height="200"></canvas>
+  <canvas id="c8" width="200" height="200"></canvas>
+</div>
+
+<script>
+function ctx(id) { return document.getElementById(id).getContext("2d"); }
+function circle(c, x, y, r, color) { c.fillStyle = color; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); }
+function poly(c, pts, color) {
+  c.fillStyle = color; c.beginPath(); c.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]);
+  c.closePath(); c.fill();
+}
+
+// 1. House
+let c = ctx("c1");
+c.fillStyle = "#f4a261"; c.fillRect(40, 90, 120, 80);
+poly(c, [[30, 95], [100, 35], [170, 95]], "#e76f51");
+c.fillStyle = "#6b4f46"; c.fillRect(88, 120, 26, 50);
+c.fillStyle = "#a8dadc"; c.fillRect(55, 105, 24, 24); c.fillRect(122, 105, 24, 24);
+circle(c, 108, 147, 2.5, "#f7c52b");
+c.fillStyle = "#2a9d8f"; c.fillRect(0, 170, 200, 30);
+
+// 2. Rocket
+c = ctx("c2");
+c.fillStyle = "#f0323c";
+c.beginPath(); c.moveTo(100, 20); c.bezierCurveTo(145, 55, 140, 120, 130, 150);
+c.lineTo(70, 150); c.bezierCurveTo(60, 120, 55, 55, 100, 20); c.fill();
+poly(c, [[70, 115], [40, 160], [70, 150]], "#17b3b1");
+poly(c, [[130, 115], [160, 160], [130, 150]], "#17b3b1");
+circle(c, 100, 80, 16, "#fff"); circle(c, 100, 80, 10, "#a8dadc");
+poly(c, [[80, 150], [120, 150], [100, 190]], "#f7c52b");
+poly(c, [[90, 150], [110, 150], [100, 175]], "#ff8f84");
+
+// 3. Ice cream
+c = ctx("c3");
+poly(c, [[65, 105], [135, 105], [100, 185]], "#e9b872");
+c.strokeStyle = "#c98f45"; c.lineWidth = 2;
+c.beginPath(); c.moveTo(75, 105); c.lineTo(110, 170); c.moveTo(125, 105); c.lineTo(90, 170); c.stroke();
+circle(c, 100, 90, 34, "#ff8f84");
+circle(c, 100, 58, 28, "#fff");
+circle(c, 100, 32, 8, "#f0323c");
+circle(c, 85, 85, 3, "#f7c52b"); circle(c, 115, 95, 3, "#17b3b1"); circle(c, 100, 105, 3, "#fff");
+
+// 4. Flower
+c = ctx("c4");
+c.strokeStyle = "#2a9d8f"; c.lineWidth = 8;
+c.beginPath(); c.moveTo(100, 100); c.lineTo(100, 190); c.stroke();
+c.fillStyle = "#2a9d8f";
+c.beginPath(); c.ellipse(125, 150, 25, 10, -Math.PI / 6, 0, Math.PI * 2); c.fill();
+c.beginPath(); c.ellipse(75, 165, 25, 10, Math.PI / 6, 0, Math.PI * 2); c.fill();
+for (let i = 0; i < 8; i++) {
+  const a = i * Math.PI / 4;
+  circle(c, 100 + Math.cos(a) * 35, 70 + Math.sin(a) * 35, 20, "#ff8f84");
+}
+circle(c, 100, 70, 22, "#f7c52b");
+
+// 5. Fish
+c = ctx("c5");
+poly(c, [[145, 100], [190, 60], [190, 140]], "#e76f51");
+c.fillStyle = "#17b3b1";
+c.beginPath(); c.ellipse(95, 100, 60, 38, 0, 0, Math.PI * 2); c.fill();
+poly(c, [[80, 65], [100, 40], [115, 68]], "#0e8f8d");
+circle(c, 62, 90, 9, "#fff"); circle(c, 60, 90, 4, "#222");
+c.strokeStyle = "#fff"; c.lineWidth = 3;
+c.beginPath(); c.arc(50, 108, 10, 0.2, 1.2); c.stroke();
+circle(c, 20, 40, 5, "#a8dadc"); circle(c, 30, 25, 3, "#a8dadc");
+
+// 6. Tree
+c = ctx("c6");
+c.fillStyle = "#8a5a2b"; c.fillRect(88, 120, 24, 70);
+circle(c, 100, 85, 45, "#2a9d8f");
+circle(c, 65, 105, 30, "#2a9d8f"); circle(c, 135, 105, 30, "#2a9d8f");
+circle(c, 100, 60, 28, "#52b788");
+circle(c, 80, 95, 6, "#f0323c"); circle(c, 120, 80, 6, "#f0323c"); circle(c, 105, 110, 6, "#f0323c");
+c.fillStyle = "#95d5b2"; c.fillRect(0, 185, 200, 15);
+
+// 7. Car
+c = ctx("c7");
+c.fillStyle = "#e63946";
+c.fillRect(25, 105, 150, 40);
+poly(c, [[55, 105], [75, 70], [135, 70], [160, 105]], "#e63946");
+poly(c, [[70, 102], [83, 76], [98, 76], [98, 102]], "#a8dadc");
+poly(c, [[106, 102], [106, 76], [130, 76], [148, 102]], "#a8dadc");
+c.fillStyle = "#f7c52b"; c.fillRect(165, 115, 10, 12);
+circle(c, 60, 148, 20, "#333"); circle(c, 140, 148, 20, "#333");
+circle(c, 60, 148, 9, "#ddd"); circle(c, 140, 148, 9, "#ddd");
+
+// 8. Sailboat
+c = ctx("c8");
+c.fillStyle = "#8a5a2b"; c.fillRect(98, 40, 5, 100);
+poly(c, [[105, 45], [105, 125], [160, 125]], "#ffffff");
+poly(c, [[95, 55], [95, 125], [50, 125]], "#f0323c");
+poly(c, [[40, 135], [160, 135], [140, 160], [60, 160]], "#264653");
+c.fillStyle = "#17b3b1";
+c.fillRect(0, 160, 200, 40);
+c.strokeStyle = "#fff"; c.lineWidth = 3;
+for (let x = 10; x < 200; x += 40) { c.beginPath(); c.arc(x + 10, 172, 10, Math.PI, 0); c.stroke(); }
+circle(c, 165, 30, 14, "#f7c52b");
+</script>
+</body>
+</html>
